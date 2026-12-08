@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "S can be infinite or nonunital. X can be empty or contain the absorbing zero.",
+      "clause": "semigroup-and-subset",
+      "conclusion": "The product-set inequality refers to the same S and X throughout.",
+      "definitions": "SemigroupWithZero extends Semigroup and MulZeroClass, giving associativity and two-sided zero absorption. Set S denotes subsets of S.",
+      "dependencies": "Question 11 and Conventions 7 specify the semigroup setting. Question 19 removes commutativity. Mathlib supplies the class and set finiteness.",
+      "hypotheses": "Only X is finite. Commutativity, identity, nilpotence, and finiteness of S are unnecessary.",
+      "nonvacuity": "The two labels of a right-zero semigroup with adjoined absorbing zero give a noncommutative example.",
+      "quantifiers": "All associative semigroups with zero and all finite subsets of their carriers.",
+      "scope_and_credit": "George M. Bergman, Question 19 for Question 11, arXiv:1206.0326v2, §§3–4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero represents exponent one, so no multiplicative identity is needed.",
+      "clause": "positive-power",
+      "conclusion": "Both power-map hypotheses use the same n-fold pure powers of the paper.",
+      "definitions": "The base case is one factor. Each recursive step prepends one more copy of x.",
+      "dependencies": "Question 11 asks about a positive exponent. Conventions 7 distinguishes pure powers from mixed product sets.",
+      "hypotheses": "The semigroup law permits reparenthesizing the product.",
+      "nonvacuity": "At index two the power is x * (x * x), the paper’s third power.",
+      "quantifiers": "Every Lean index n : ℕ corresponds bijectively to the paper exponent n + 1.",
+      "scope_and_credit": "The shifted index represents every positive exponent in Bergman’s Question 11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition is vacuous for the empty set and automatically holds on a singleton.",
+      "clause": "injective-on-X",
+      "conclusion": "Distinct members of X have distinct terminal powers.",
+      "definitions": "Set.InjOn requires equal values at two points of X to imply equality of the points.",
+      "dependencies": "Question 11 says the power map is one-to-one on X.",
+      "hypotheses": "Both powers use the specified positive exponent.",
+      "nonvacuity": "In the right-zero semigroup with adjoined zero, each positive power fixes its input.",
+      "quantifiers": "All pairs of elements of X, including zero when it belongs to X.",
+      "scope_and_credit": "This is the first of Bergman’s two terminal-power conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is allowed in X and powers to zero. If zero is absent, injectivity alone can allow an element to power to zero.",
+      "clause": "nonzero-powers",
+      "conclusion": "The power-map image of X with zero removed lies in the nonzero part of the terminal product set.",
+      "definitions": "Both zero comparisons use the absorbing zero of the same S.",
+      "dependencies": "Question 11 explicitly requires survival of every nonzero member.",
+      "hypotheses": "Each nonzero member is tested at the same exponent as the injectivity assumption.",
+      "nonvacuity": "The two nonzero labels of a right-zero semigroup survive every positive power.",
+      "quantifiers": "Every element x of X satisfying x ≠ 0 must satisfy the power conclusion.",
+      "scope_and_credit": "This is the second of Bergman’s terminal-power conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All positive-length product sets of the empty set are empty. Any product containing zero is absorbed.",
+      "clause": "ordered-products",
+      "conclusion": "Induction identifies the recursion with all words of exactly k + 1 factors. Finite X gives finite images at every index.",
+      "definitions": "At index zero the product set is X. The next index multiplies any x in X on the left of any product at the preceding index.",
+      "dependencies": "Conventions 7 defines X^i as the set of all i-fold products. Set.image2 realizes binary multiplication of the two indicated sets.",
+      "hypotheses": "The source uses arbitrary ordered factors and retains associativity.",
+      "nonvacuity": "At index one this definition contains every ordered product xy, including squares.",
+      "quantifiers": "Each factor ranges independently over X and any factor can be repeated.",
+      "scope_and_credit": "Bergman’s mixed product set X^i is the object counted in Question 11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first positive exponent gives equality. At the terminal exponent the pure powers give an injection into the nonzero mixed product set.",
+      "clause": "nonzero-cardinality",
+      "conclusion": "The nonzero mixed product set has cardinality at least that of the nonzero portion of X.",
+      "definitions": "Set difference removes the singleton zero on both sides and Set.ncard counts the remaining finite elements.",
+      "dependencies": "Question 11 supplies the inequality and its range. Question 19 asks for the same conclusion with commutativity dropped.",
+      "hypotheses": "Finite X and the two terminal-power conditions precede this universal conclusion.",
+      "nonvacuity": "For two right-zero labels, each ordered product is the last label, so the count is two for every positive length.",
+      "quantifiers": "All natural indices i with i ≤ n, which represent the paper’s positive indices from 1 through n inclusive.",
+      "scope_and_credit": "This is the affirmative proposition for Bergman’s Question 19 extension of Question 11.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "67a49ff12e49a28d011bb17ac99d34297550dd339590374b78cee0617fa5136e",
+  "repository": "lean4human/L4H-20261208-071857-6168-bergman-question-19-question-11-noncommutative-product-sets",
+  "reviewer_operation": "site-review-XXIzXUwUjrGt0M5d8lbfoxiWrpM5y9wRaGokR-DWhxo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 19 names Question 11 explicitly and asks for its affirmative assertion with commutativity dropped. Question 11 supplies the finite X, absorbing zero, positive exponent, injectivity on all of X, nonzero images of the nonzero members, and the inclusive range and direction of the cardinal inequality. Convention 7’s mixed product convention is encoded by the left-factor image recursion. Each natural-number index represents the corresponding positive exponent by adding one. Set finiteness propagates through the binary images, so both cardinalities have their usual meaning. The Lean class retains associativity and both zero laws. The frozen manuscript and the bilingual publication preserve these requirements. Both arXiv versions and the author TeX support the attribution and this branch, with the journal citation confirmed by DOI.",
+  "source_digest": "f11c15b0ebd739fe0d980f84e78b9c97fd27292c7664d376e64f33e3de3b529f",
+  "target_id": "proposition"
+}
