@@ -24,6 +24,30 @@
           "value": "这道题考察在乘法允许不交换时，末次幂的互异性和非零性，是否足以保证每个较短的混合乘积集中至少有与原集合一样多的非零元。"
         }
       },
+      "review": {
+        "boundary_cases": "Empty X and X containing zero are allowed. There is no zero exponent or unit requirement. At paper exponent i = 1 there is equality. At i = n, the nonzero pure powers give the lower bound by injectivity.",
+        "correspondence": {
+          "conclusion": "For every positive i at most the positive terminal exponent n, removing zero from the i-fold product set leaves at least as many elements as removing zero from X.",
+          "correspondence": "Shift the two Lean indices up by one. Unfolding the recursions gives one factor at zero and prepends one factor at each successor. Induction and associativity identify these definitions with the paper’s ordered products, while finiteness of X makes all the ncard values ordinary finite cardinalities.",
+          "definitions": "An associative semigroup with absorbing zero, its finite subset X, ordinary positive powers and the ordered mixed product set are represented by SemigroupWithZero, Set S and the two recursive definitions.",
+          "hypotheses": "The n-th power map is injective on all of X and takes each nonzero member to a nonzero value. Multiplication remains associative.",
+          "reviewer": "site-review-XXIzXUwUjrGt0M5d8lbfoxiWrpM5y9wRaGokR-DWhxo",
+          "scope": "This is the Question 11 extension obtained by dropping commutativity. Question 15 concerns a vector power in a contracted algebra. The other branches concern whole nilpotent semigroups or dimension bounds. The nonassociative examples lie outside the retained semigroup hypothesis.",
+          "source_statement": "George M. Bergman, Thoughts on Eggert’s Conjecture, arXiv:1206.0326v2, §4 Question 19 (printed p. 8), read with §3 Question 11 and Conventions 7 (p. 5). The author TeX labels the questions Q.rash and Q.X^i."
+        },
+        "dependencies": "The source is Question 19 together with Question 11 and Conventions 7. The only formal dependencies of the frozen target are the two Mathlib imports, independently elaborated with the registered Lean and Mathlib versions.",
+        "domains": "The universe-polymorphic Lean target quantifies over arbitrary Type-level semigroups with absorbing zero and finite subsets of them.",
+        "evidence": {
+          "audit_sha256": "7a02fbae17d91cec275ac7d6c8c3ba9885452cbbc9e1e3f08a3d6e2b21558c2b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "67a49ff12e49a28d011bb17ac99d34297550dd339590374b78cee0617fa5136e"
+        },
+        "nonvacuity": "A two-label right-zero semigroup with adjoined zero is associative and noncommutative. Both labels survive and stay distinct under every positive pure power. The ordered product of labels is the last label.",
+        "preparer": "site-publication-e19d929695058f00d907ea1761a6d6c1a8616f17",
+        "reviewer": "site-review-XXIzXUwUjrGt0M5d8lbfoxiWrpM5y9wRaGokR-DWhxo",
+        "source_sha256": "f11c15b0ebd739fe0d980f84e78b9c97fd27292c7664d376e64f33e3de3b529f",
+        "target_digest": "9babdcdcdb8f24d9ec6bc704a238347181fc804b13efb6426a164196af3c45eb"
+      },
       "source": {
         "authors": [
           "George M. Bergman"
@@ -34,7 +58,7 @@
         "revision": "e19d929695058f00d907ea1761a6d6c1a8616f17",
         "sha256": "f11c15b0ebd739fe0d980f84e78b9c97fd27292c7664d376e64f33e3de3b529f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9babdcdcdb8f24d9ec6bc704a238347181fc804b13efb6426a164196af3c45eb"
     }
   }

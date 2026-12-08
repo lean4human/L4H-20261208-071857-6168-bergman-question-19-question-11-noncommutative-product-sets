@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $S$ be an associative semigroup with absorbing zero $0$, let $X\\subseteq S$ be finite",
+      "id": "semigroup-and-subset",
+      "lean_fragment": "∀ (S : Type*) [SemigroupWithZero S] (X : Set S),\n    X.Finite",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $n$ be a positive integer",
+      "id": "positive-power",
+      "lean_fragment": "def BergmanQ19Q11.positivePower {S : Type*} [Mul S] (x : S) : ℕ → S\n  | 0 => x\n  | k + 1 => x * BergmanQ19Q11.positivePower x k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the map $x\\mapsto x^n$ is injective on $X$",
+      "id": "injective-on-X",
+      "lean_fragment": "Set.InjOn (fun x => BergmanQ19Q11.positivePower x n) X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every nonzero element of $X$ has nonzero $n$-th power",
+      "id": "nonzero-powers",
+      "lean_fragment": "(∀ x ∈ X, x ≠ 0 → BergmanQ19Q11.positivePower x n ≠ 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "set of ordered products",
+      "id": "ordered-products",
+      "lean_fragment": "def BergmanQ19Q11.mixedPower {S : Type*} [Mul S] (X : Set S) : ℕ → Set S\n  | 0 => X\n  | k + 1 => Set.image2 (· * ·) X (BergmanQ19Q11.mixedPower X k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\bigl|X^i\\setminus\\{0\\}\\bigr|\\geq \\bigl|X\\setminus\\{0\\}\\bigr|.",
+      "id": "nonzero-cardinality",
+      "lean_fragment": "∀ i : ℕ, i ≤ n →\n      (X \\ {0}).ncard ≤ (BergmanQ19Q11.mixedPower X i \\ {0}).ncard",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e19d929695058f00d907ea1761a6d6c1a8616f17",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target gives the affirmative proposition for the Question 11 branch of Question 19. It requires injectivity on the entire finite subset, retains both zero conditions and uses every positive intermediate length.",
+      "credit": "George M. Bergman posed this extension in arXiv:1206.0326v1 on 1 June 2012 and retained it in v2 on 2 January 2013. The paper appeared in Contemporary Mathematics 609 (2014), pp. 1–17, DOI 10.1090/conm/609/12101. Example 20’s associated magma and Example 21 use nonassociative multiplication. The related TrureTuring constructions address contracted-span cancellation in the Question 15 branch.",
+      "motivation": "Bergman asks whether distinct nonzero terminal powers force a lower bound on the sizes of all shorter ordered product sets in an associative semigroup with zero.",
+      "statement": "Let $S$ be an associative semigroup with absorbing zero $0$, let $X\\subseteq S$ be finite, and let $n$ be a positive integer. Suppose the map $x\\mapsto x^n$ is injective on $X$ and every nonzero element of $X$ has nonzero $n$-th power. For each positive integer $i$, define the set of ordered products\n$$\nX^i=\\{x_1\\cdots x_i\\mid x_1,\\ldots,x_i\\in X\\}.\n$$\nMust the following inequality hold for every $i$ with $1\\leq i\\leq n$?\n$$\n\\bigl|X^i\\setminus\\{0\\}\\bigr|\\geq \\bigl|X\\setminus\\{0\\}\\bigr|.\n$$",
+      "title": "Bergman’s Question 19 (Question 11 branch) on product sets in semigroups without commutativity"
+    },
+    "zh": {
+      "contribution": "冻结目标记录第 19 问中第 11 问分支的肯定命题。它要求幂映射在整个有限集上单射，保留吸收零元与非零幂条件，并覆盖所有指定范围内的正指数。",
+      "credit": "George M. Bergman 于 2012 年 6 月 1 日在 arXiv:1206.0326v1 提出此问，2013 年 1 月 2 日的 v2 保留此问。论文发表于 Contemporary Mathematics 609（2014），第 1–17 页，DOI 10.1090/conm/609/12101。例 20 后的群体反例与例 21 使用非结合乘法。TrureTuring 的相关构造处理第 15 问分支的收缩代数张成空间。",
+      "motivation": "伯格曼询问在带吸收零元的结合半群中，互异且非零的末次幂能否给出较短有序乘积集的基数下界。",
+      "statement": "设 $S$ 是带吸收零元 $0$ 的结合半群，$X\\subseteq S$ 是有限集，$n$ 是正整数。假设映射 $x\\mapsto x^n$ 在 $X$ 上是单射，且 $X$ 中每个非零元的 $n$ 次幂均非零。对每个正整数 $i$，定义按序相乘得到的乘积集\n$$\nX^i=\\{x_1\\cdots x_i\\mid x_1,\\ldots,x_i\\in X\\}.\n$$\n问对每个满足 $1\\leq i\\leq n$ 的 $i$，下列不等式是否都成立？\n$$\n\\bigl|X^i\\setminus\\{0\\}\\bigr|\\geq \\bigl|X\\setminus\\{0\\}\\bigr|.\n$$",
+      "title": "伯格曼第 19 问（第 11 问分支）：去掉交换性后的半群乘积集"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-071857-6168-bergman-question-19-question-11-noncommutative-product-sets",
+  "review_scope": {
+    "boundary_cases": "Empty X and X containing zero are allowed. There is no zero exponent or unit requirement. At paper exponent i = 1 there is equality. At i = n, the nonzero pure powers give the lower bound by injectivity.",
+    "correspondence": {
+      "conclusion": "For every positive i at most the positive terminal exponent n, removing zero from the i-fold product set leaves at least as many elements as removing zero from X.",
+      "correspondence": "Shift the two Lean indices up by one. Unfolding the recursions gives one factor at zero and prepends one factor at each successor. Induction and associativity identify these definitions with the paper’s ordered products, while finiteness of X makes all the ncard values ordinary finite cardinalities.",
+      "definitions": "An associative semigroup with absorbing zero, its finite subset X, ordinary positive powers and the ordered mixed product set are represented by SemigroupWithZero, Set S and the two recursive definitions.",
+      "hypotheses": "The n-th power map is injective on all of X and takes each nonzero member to a nonzero value. Multiplication remains associative.",
+      "reviewer": "site-review-XXIzXUwUjrGt0M5d8lbfoxiWrpM5y9wRaGokR-DWhxo",
+      "scope": "This is the Question 11 extension obtained by dropping commutativity. Question 15 concerns a vector power in a contracted algebra. The other branches concern whole nilpotent semigroups or dimension bounds. The nonassociative examples lie outside the retained semigroup hypothesis.",
+      "source_statement": "George M. Bergman, Thoughts on Eggert’s Conjecture, arXiv:1206.0326v2, §4 Question 19 (printed p. 8), read with §3 Question 11 and Conventions 7 (p. 5). The author TeX labels the questions Q.rash and Q.X^i."
+    },
+    "dependencies": "The source is Question 19 together with Question 11 and Conventions 7. The only formal dependencies of the frozen target are the two Mathlib imports, independently elaborated with the registered Lean and Mathlib versions.",
+    "domains": "The universe-polymorphic Lean target quantifies over arbitrary Type-level semigroups with absorbing zero and finite subsets of them.",
+    "nonvacuity": "A two-label right-zero semigroup with adjoined zero is associative and noncommutative. Both labels survive and stay distinct under every positive pure power. The ordered product of labels is the last label.",
+    "preparer": "site-publication-e19d929695058f00d907ea1761a6d6c1a8616f17",
+    "reviewer": "site-review-XXIzXUwUjrGt0M5d8lbfoxiWrpM5y9wRaGokR-DWhxo",
+    "source_sha256": "f11c15b0ebd739fe0d980f84e78b9c97fd27292c7664d376e64f33e3de3b529f",
+    "target_digest": "9babdcdcdb8f24d9ec6bc704a238347181fc804b13efb6426a164196af3c45eb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "George M. Bergman"
+    ],
+    "locator": "arXiv:1206.0326v2, §4, p. 8, Question 19, the branch asking whether Question 11 holds after dropping commutativity. See §3, p. 5, Question 11 and Conventions 7 for the hypotheses and product sets, and §1, p. 2, Conventions 2 for the scope of the associativity convention.",
+    "path": "README.md",
+    "prior_credit": "George M. Bergman posed this branch in the June 2012 arXiv preprint and restated it in v2. Bergman’s Corollary 10 and the following paragraph cover prime and prime-power exponents in the commutative case. The paragraph after his Example 20 gives a magma counterexample to the nonassociative analogue. His Example 21 is a homogeneous-power-associative but nonassociative algebra example. TrureTuring’s right_zero_family and product_family establish contracted-span cancellation for the Question 15 branch in associative semigroups.",
+    "revision": "e19d929695058f00d907ea1761a6d6c1a8616f17",
+    "sha256": "f11c15b0ebd739fe0d980f84e78b9c97fd27292c7664d376e64f33e3de3b529f"
+  },
+  "source_digest": "f11c15b0ebd739fe0d980f84e78b9c97fd27292c7664d376e64f33e3de3b529f",
+  "sources": {
+    "README.md": {
+      "sha256": "f11c15b0ebd739fe0d980f84e78b9c97fd27292c7664d376e64f33e3de3b529f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.GroupWithZero.Defs\nimport Mathlib.Data.Set.Card\n\n/-- `positivePower x k` is the power of `x` with positive exponent `k + 1`. -/\ndef BergmanQ19Q11.positivePower {S : Type*} [Mul S] (x : S) : ℕ → S\n  | 0 => x\n  | k + 1 => x * BergmanQ19Q11.positivePower x k\n\n/-- `mixedPower X k` consists of ordered products of exactly `k + 1` elements of `X`. -/\ndef BergmanQ19Q11.mixedPower {S : Type*} [Mul S] (X : Set S) : ℕ → Set S\n  | 0 => X\n  | k + 1 => Set.image2 (· * ·) X (BergmanQ19Q11.mixedPower X k)\n\n/-- The Question 11 branch of Bergman's Question 19. The paper's exponents are `n + 1` and `i + 1`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (S : Type*) [SemigroupWithZero S] (X : Set S),\n    X.Finite → ∀ n : ℕ,\n    Set.InjOn (fun x => BergmanQ19Q11.positivePower x n) X →\n    (∀ x ∈ X, x ≠ 0 → BergmanQ19Q11.positivePower x n ≠ 0) →\n    ∀ i : ℕ, i ≤ n →\n      (X \\ {0}).ncard ≤ (BergmanQ19Q11.mixedPower X i \\ {0}).ncard\n",
+    "state": "preparing",
+    "target_digest": "9babdcdcdb8f24d9ec6bc704a238347181fc804b13efb6426a164196af3c45eb"
+  },
+  "target_id": "proposition"
+}
